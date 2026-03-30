@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pal AI | Money NOC</title>
+    <style>
+        body { background: #0d1117; color: #c9d1d9; font-family: sans-serif; text-align: center; padding: 50px; }
+        .card { background: #161b22; border: 1px solid #30363d; padding: 40px; border-radius: 20px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h1 { color: #58a6ff; letter-spacing: 2px; }
+        .val { font-size: 4em; font-weight: bold; color: #e3b341; margin: 20px 0; }
+        .stats { color: #8b949e; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>PAL AI // NOC</h1>
+        <div class="val" id="bal">0.00</div>
+        <div class="stats">
+            <p>CPU: <span id="cpu">--</span> | TEMP: <span id="temp">--</span></p>
+            <p style="font-size: 0.8em;">LAST SYNC: <span id="sync">--</span></p>
+        </div>
+    </div>
+
+    <script>
+        const FB = "https://pal-ai-noc-default-rtdb.asia-southeast1.firebasedatabase.app/stats.json";
+        function update() {
+            fetch(FB).then(r => r.json()).then(data => {
+                if(data) {
+                    document.getElementById('bal').innerText = data.hg_balance;
+                    document.getElementById('cpu').innerText = data.cpu;
+                    document.getElementById('temp').innerText = data.temp;
+                    document.getElementById('sync').innerText = data.last_updated;
+                }
+            }).catch(e => console.log("Waiting for data..."));
+        }
+        setInterval(update, 5000);
+        update();
+    </script>
+</body>
+</html>
